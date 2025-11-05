@@ -1,0 +1,27 @@
+#include <16F84A.h>
+
+#FUSES NOWDT      // No Watch Dog Timer 
+//#FUSES INTRC_IO      // setup internal oscillator 
+//#FUSES NOMCLR       // Master Clear pin enabled (p.43) 
+//#FUSES NOLVP      // No Low Voltage Programming on B3(PIC16) or B5(PIC18) 
+
+#use delay(clock=4MHz)
+
+#define LEDR PIN_A2
+#define LEDG PIN_A3
+
+void main()
+{
+  while(true){
+      delay_ms(800);
+      output_high(LEDG);
+      output_high(LEDR);
+      delay_ms(900);
+      output_low(LEDG);
+      output_high(LEDR);
+      delay_ms(800);
+      delay_ms(800);
+   }
+   
+
+}

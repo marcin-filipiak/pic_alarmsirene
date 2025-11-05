@@ -1,0 +1,66 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+021     MAIN.was_alarm
+022     MAIN.x
+023     sarna.x
+023-024 blink.x
+023-024 uoidz.x
+023-024 dziou.x
+023     MAIN.@SCRATCH1
+025-026 play.d
+025     blink.@SCRATCH1
+026     @delay_ms1.P1
+027     play.@SCRATCH1
+028     @delay_us1.P1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @delay_ms1
+000019  blink
+000036  @delay_us1
+00004A  play
+00006D  sarna
+00007B  dziou
+000093  uoidz
+0000AA  @cinit1
+0000AA  MAIN
+0000B4  @cinit2
+
+Project Directory:
+    Z:\home\mfilipiak\Dropbox\Projekty\Elektronika\alarm\sirene\uC\
+
+Project Files:
+    main.c                                                  [08-lis-15 19:46  CRC=0E33499A]
+    C:\Program Files\PICC\Devices\16F87.h                   [18-kwi-14 16:56  CRC=AA0E7336]
+
+Source signature=62503006
+
+Units:
+    main (main)
+
+Compiler Settings:
+    Processor:      PIC16F87
+    Pointer Size:   16
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:       CCS5
+
+Output Files:
+    Errors:      main.err
+    INHX8:       main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/eCOD:  main.cod
+    Project:     main.ccspjt

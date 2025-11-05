@@ -1,0 +1,46 @@
+
+ROM used:   36/4096 (1%)
+            36/4096 (1%) including unused fragments
+
+            0.1 Average locations per line
+            7.2 Average locations per statement
+
+RAM used:   5/368 (1%) at main() level
+            5/368 (1%) worst case
+
+Stack used: 0 worst case (0 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   16     5 100  main.c
+    9     0   0  main.h
+  593     0   0  C:\Program Files\PICC\Devices\16F87.h
+----- -----
+  618     5 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     32  89    0     98  2.1  main
+ Inline         0    129  2.5  @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              5
+    Comments                115
+    Volume (V)              282
+    Difficulty (D)          4.6
+    Effort to implement (E) 1293
+    Time to implement (T)   1 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   2
+    Maintainability (MI)    94
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF    32  2012  
+00800-00FFF     0  2048  
+
+
+

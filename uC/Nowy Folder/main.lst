@@ -1,0 +1,90 @@
+CCS PCM C Compiler, Version 5.025, 5967               08-paü-15 17:26
+
+               Filename:   Z:\home\kolgreen\Dropbox\Projekty\Elektronika\alarm\sirene\uC\Nowy Folder\main.lst
+
+               ROM used:   36 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   5 (1%) at main() level
+                           5 (1%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #include <main.h> 
+.................... #include <16F87.h> 
+.................... //////////// Standard Header file for the PIC16F87 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC16F87 
+....................  
+.................... #list 
+....................  
+....................  
+.................... #FUSES NOWDT                 	//No Watch Dog Timer 
+.................... #FUSES NOBROWNOUT            	//No brownout reset 
+.................... #FUSES NOLVP                 	//No low voltage prgming, B3(PIC16) or B5(PIC18) used for I/O 
+....................  
+.................... #use delay(internal=8MHz) 
+....................  
+....................  
+....................  
+.................... void main() 
+0004:  MOVF   03,W
+0005:  ANDLW  1F
+0006:  MOVWF  03
+0007:  MOVLW  72
+0008:  BSF    03.5
+0009:  MOVWF  0F
+000A:  CLRF   10
+000B:  MOVF   0F,W
+000C:  MOVLW  07
+000D:  MOVWF  1C
+000E:  BCF    03.7
+.................... { 
+....................    setup_timer_2(T2_DIV_BY_16,79,1);      //40,0 us overflow, 40,0 us interrupt 
+000F:  MOVLW  00
+0010:  MOVWF  78
+0011:  IORLW  06
+0012:  BCF    03.5
+0013:  MOVWF  12
+0014:  MOVLW  4F
+0015:  BSF    03.5
+0016:  MOVWF  12
+....................  
+....................    setup_ccp1(CCP_PWM); 
+0017:  BCF    06.0
+0018:  BCF    03.5
+0019:  BCF    06.0
+001A:  MOVLW  0C
+001B:  MOVWF  17
+....................    set_pwm1_duty((int16)15); 
+001C:  MOVLW  03
+001D:  MOVWF  15
+001E:  MOVF   17,W
+001F:  ANDLW  CF
+0020:  IORLW  30
+0021:  MOVWF  17
+....................  
+....................    while(TRUE) 
+....................    { 
+0022:  GOTO   022
+....................       //TODO: User Code 
+....................    } 
+....................  
+.................... } 
+0023:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F30   NOWDT PUT INTRC_IO MCLR NOBROWNOUT NOLVP NOCPD NOWRT NODEBUG CCPB0 NOPROTECT
+   Word  2: 3FFF   FCMEN IESO

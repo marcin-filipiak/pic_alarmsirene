@@ -1,0 +1,22 @@
+#include <16F87.h>
+
+#FUSES NOWDT, INTRC_IO, NOMCLR                 //No Watch Dog Timer
+
+#use delay(crystal=8MHz)
+
+#define LEDG PIN_A2
+#define LEDR PIN_A3
+
+void main()
+{
+  while(true){
+   
+      delay_ms(800);
+      output_high(LEDG);
+      delay_ms(700);
+      output_low(LEDG);
+
+   }
+   
+
+}

@@ -1,0 +1,353 @@
+CCS PCM C Compiler, Version 5.025, 5967               11-sty-16 13:23
+
+               Filename:   Z:\home\mfilipiak\Dropbox\Projekty\Elektronika\alarm\sirene\uC\main.lst
+
+               ROM used:   228 words (6%)
+                           Largest free fragment is 2048
+               RAM used:   6 (2%) at main() level
+                           13 (4%) worst case
+               Stack used: 2 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   0AA
+0003:  NOP
+.................... #include <16F87.h> 
+.................... //////////// Standard Header file for the PIC16F87 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC16F87 
+....................  
+.................... #list 
+....................  
+....................  
+.................... #FUSES NOWDT      // No Watch Dog Timer  
+.................... #FUSES INTRC      // setup internal oscillator  
+.................... #FUSES NOMCLR       // Master Clear pin disabled  
+.................... #FUSES NOLVP      // No Low Voltage Programming on B3(PIC16) or B5(PIC18)  
+.................... #FUSES NOBROWNOUT  // No Brownout reset 
+.................... //#FUSES CCPB3      //default is RB0 for CCPB switch to RB3 
+....................  
+.................... #use delay(internal=4MHz) 
+0004:  MOVLW  26
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   018
+000A:  MOVLW  01
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  4A
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  GOTO   016
+0016:  DECFSZ 00,F
+0017:  GOTO   00A
+0018:  RETURN
+*
+0036:  MOVLW  12
+0037:  SUBWF  28,F
+0038:  BTFSS  03.0
+0039:  GOTO   049
+003A:  MOVLW  28
+003B:  MOVWF  04
+003C:  BCF    03.7
+003D:  MOVLW  FC
+003E:  ANDWF  00,F
+003F:  BCF    03.0
+0040:  RRF    00,F
+0041:  RRF    00,F
+0042:  MOVF   00,W
+0043:  BTFSC  03.2
+0044:  GOTO   049
+0045:  GOTO   047
+0046:  NOP
+0047:  DECFSZ 00,F
+0048:  GOTO   046
+0049:  RETURN
+....................  
+.................... #define SND PIN_B3 
+.................... #define LED PIN_B0 
+....................  
+.................... #define PRE   PIN_B1 
+.................... #define PANIC PIN_B2 
+....................  
+.................... void play(int16 d){ 
+....................       output_high(SND); 
+004A:  BSF    03.5
+004B:  BCF    06.3
+004C:  BCF    03.5
+004D:  BSF    06.3
+....................       delay_us(d); 
+004E:  MOVF   26,W
+004F:  MOVWF  27
+0050:  INCF   27,F
+0051:  DECF   27,F
+0052:  BTFSC  03.2
+0053:  GOTO   058
+0054:  MOVLW  FF
+0055:  MOVWF  28
+0056:  CALL   036
+0057:  GOTO   051
+0058:  MOVF   25,W
+0059:  MOVWF  28
+005A:  CALL   036
+....................       output_low(SND); 
+005B:  BSF    03.5
+005C:  BCF    06.3
+005D:  BCF    03.5
+005E:  BCF    06.3
+....................       delay_us(d); 
+005F:  MOVF   26,W
+0060:  MOVWF  27
+0061:  INCF   27,F
+0062:  DECF   27,F
+0063:  BTFSC  03.2
+0064:  GOTO   069
+0065:  MOVLW  FF
+0066:  MOVWF  28
+0067:  CALL   036
+0068:  GOTO   062
+0069:  MOVF   25,W
+006A:  MOVWF  28
+006B:  CALL   036
+006C:  RETURN
+.................... } 
+....................  
+.................... void blink(int16 x){ 
+....................       delay_ms(800); 
+*
+0019:  MOVLW  04
+001A:  MOVWF  25
+001B:  MOVLW  C8
+001C:  MOVWF  26
+001D:  CALL   004
+001E:  DECFSZ 25,F
+001F:  GOTO   01B
+....................       output_high(LED); 
+0020:  BSF    03.5
+0021:  BCF    06.0
+0022:  BCF    03.5
+0023:  BSF    06.0
+....................       delay_ms(x); 
+0024:  MOVF   24,W
+0025:  MOVWF  25
+0026:  INCF   25,F
+0027:  DECF   25,F
+0028:  BTFSC  03.2
+0029:  GOTO   02E
+002A:  MOVLW  FF
+002B:  MOVWF  26
+002C:  CALL   004
+002D:  GOTO   027
+002E:  MOVF   23,W
+002F:  MOVWF  26
+0030:  CALL   004
+....................       output_low(LED); 
+0031:  BSF    03.5
+0032:  BCF    06.0
+0033:  BCF    03.5
+0034:  BCF    06.0
+0035:  RETURN
+.................... } 
+....................  
+.................... void dziou(){ 
+....................     for(int16 x=100; x<1000; x++){ 
+*
+007B:  CLRF   24
+007C:  MOVLW  64
+007D:  MOVWF  23
+007E:  MOVF   24,W
+007F:  SUBLW  03
+0080:  BTFSS  03.0
+0081:  GOTO   091
+0082:  BTFSS  03.2
+0083:  GOTO   088
+0084:  MOVF   23,W
+0085:  SUBLW  E7
+0086:  BTFSS  03.0
+0087:  GOTO   091
+....................         play(x); 
+0088:  MOVF   24,W
+0089:  MOVWF  26
+008A:  MOVF   23,W
+008B:  MOVWF  25
+008C:  CALL   04A
+008D:  INCF   23,F
+008E:  BTFSC  03.2
+008F:  INCF   24,F
+0090:  GOTO   07E
+....................     } 
+0091:  BCF    0A.3
+0092:  GOTO   0DF (RETURN)
+.................... } 
+.................... void uoidz(){ 
+....................     for(int16 x=1000; x>100; x--){ 
+0093:  MOVLW  03
+0094:  MOVWF  24
+0095:  MOVLW  E8
+0096:  MOVWF  23
+0097:  MOVF   24,F
+0098:  BTFSS  03.2
+0099:  GOTO   09E
+009A:  MOVF   23,W
+009B:  SUBLW  64
+009C:  BTFSC  03.0
+009D:  GOTO   0A8
+....................         play(x); 
+009E:  MOVF   24,W
+009F:  MOVWF  26
+00A0:  MOVF   23,W
+00A1:  MOVWF  25
+00A2:  CALL   04A
+00A3:  MOVF   23,W
+00A4:  BTFSC  03.2
+00A5:  DECF   24,F
+00A6:  DECF   23,F
+00A7:  GOTO   097
+....................     } 
+00A8:  BCF    0A.3
+00A9:  GOTO   0E0 (RETURN)
+.................... } 
+....................  
+.................... //22kHz 
+.................... void sarna(){ 
+....................    for (int x = 0; x<100; x++){ 
+*
+006D:  CLRF   23
+006E:  MOVF   23,W
+006F:  SUBLW  63
+0070:  BTFSS  03.0
+0071:  GOTO   079
+....................       play(1043); 
+0072:  MOVLW  04
+0073:  MOVWF  26
+0074:  MOVLW  13
+0075:  MOVWF  25
+0076:  CALL   04A
+0077:  INCF   23,F
+0078:  GOTO   06E
+....................    } 
+0079:  BCF    0A.3
+007A:  GOTO   0CD (RETURN)
+.................... } 
+....................  
+.................... void main() 
+*
+00AA:  MOVF   03,W
+00AB:  ANDLW  1F
+00AC:  MOVWF  03
+00AD:  MOVLW  62
+00AE:  BSF    03.5
+00AF:  MOVWF  0F
+00B0:  CLRF   10
+00B1:  MOVF   0F,W
+00B2:  MOVLW  07
+00B3:  MOVWF  1C
+00B4:  BCF    03.7
+.................... { 
+.................... //   setup_timer_2(T2_DIV_BY_16,100,1);   
+.................... //   setup_ccp1(CCP_PWM); 
+.................... //   set_pwm1_duty((int16)0); 
+....................  
+.................... output_low(SND); 
+00B5:  BCF    06.3
+00B6:  BCF    03.5
+00B7:  BCF    06.3
+.................... //zerowanie wykrytych alarmow 
+.................... char was_alarm = 0; 
+00B8:  CLRF   21
+....................  
+....................   while(true){ 
+....................     
+....................    //jesli byl wywolany alarm 
+....................    if (was_alarm==1){ 
+00B9:  DECFSZ 21,W
+00BA:  GOTO   0C1
+....................       blink(400); 
+00BB:  MOVLW  01
+00BC:  MOVWF  24
+00BD:  MOVLW  90
+00BE:  MOVWF  23
+00BF:  CALL   019
+....................    } 
+00C0:  GOTO   0C5
+....................    //stan czuwania, alarmu nie bylo 
+....................    else{ 
+....................       blink(10); 
+00C1:  CLRF   24
+00C2:  MOVLW  0A
+00C3:  MOVWF  23
+00C4:  CALL   019
+....................    } 
+....................     
+....................  
+....................     if(input(PRE)==true){ 
+00C5:  BSF    03.5
+00C6:  BSF    06.1
+00C7:  BCF    03.5
+00C8:  BTFSS  06.1
+00C9:  GOTO   0CD
+.................... 	   was_alarm=1; 
+00CA:  MOVLW  01
+00CB:  MOVWF  21
+....................            sarna(); 
+00CC:  GOTO   06D
+....................    } 
+....................  
+....................     
+....................    if(input(PANIC)==true){ 
+00CD:  BSF    03.5
+00CE:  BSF    06.2
+00CF:  BCF    03.5
+00D0:  BTFSS  06.2
+00D1:  GOTO   0E2
+....................        blink(900); 
+00D2:  MOVLW  03
+00D3:  MOVWF  24
+00D4:  MOVLW  84
+00D5:  MOVWF  23
+00D6:  CALL   019
+....................        was_alarm=1; 
+00D7:  MOVLW  01
+00D8:  MOVWF  21
+....................            for (int x=0; x<4; x++){ 
+00D9:  CLRF   22
+00DA:  MOVF   22,W
+00DB:  SUBLW  03
+00DC:  BTFSS  03.0
+00DD:  GOTO   0E2
+....................              //sekwencja dziou uoidz trwa 2,5 sekundy 
+....................              dziou(); 
+00DE:  GOTO   07B
+....................              uoidz(); 
+00DF:  GOTO   093
+00E0:  INCF   22,F
+00E1:  GOTO   0DA
+....................           } 
+....................    } 
+00E2:  GOTO   0B9
+....................     
+....................   } 
+....................    
+.................... } 
+00E3:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F10   NOWDT PUT INTRC_IO NOMCLR NOBROWNOUT NOLVP NOCPD NOWRT NODEBUG CCPB0 NOPROTECT
+   Word  2: 3FFF   FCMEN IESO

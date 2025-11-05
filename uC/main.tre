@@ -1,0 +1,23 @@
+ÀÄmain
+   ÀÄMAIN  0/58  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄblink  0/29  Ram=3
+      ³  ÃÄ@delay_ms1  0/21  Ram=1
+      ³  ÃÄ@delay_ms1  0/21  Ram=1
+      ³  ÀÄ@delay_ms1  0/21  Ram=1
+      ÃÄblink  0/29  Ram=3
+      ³  ÀÄ*
+      ÃÄsarna  0/14  Ram=0
+      ³  ÀÄplay  0/35  Ram=3
+      ³     ÃÄ@delay_us1  0/20  Ram=1
+      ³     ÃÄ@delay_us1  0/20  Ram=1
+      ³     ÃÄ@delay_us1  0/20  Ram=1
+      ³     ÀÄ@delay_us1  0/20  Ram=1
+      ÃÄblink  0/29  Ram=3
+      ³  ÀÄ*
+      ÃÄdziou  0/24  Ram=0
+      ³  ÀÄplay  0/35  Ram=3
+      ³     ÀÄ*
+      ÀÄuoidz  0/23  Ram=0
+         ÀÄplay  0/35  Ram=3
+            ÀÄ*

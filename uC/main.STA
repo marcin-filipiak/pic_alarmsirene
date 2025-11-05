@@ -1,0 +1,52 @@
+
+ROM used:   228/4096 (6%)
+            228/4096 (6%) including unused fragments
+
+            0.3 Average locations per line
+            6.0 Average locations per statement
+
+RAM used:   6/368 (2%) at main() level
+            13/368 (4%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   92    38 100  main.c
+  593     0   0  C:\Program Files\PICC\Devices\16F87.h
+----- -----
+  685    38 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     21   9    1             @delay_ms1
+0     20   9    1             @delay_us1
+0     35  15    3     78  1.3  play
+0     29  13    3     78  1.3  blink
+0     24  11    0     82  2.8  dziou
+0     23  10    0     82  2.8  uoidz
+0     14   6    0     82  2.8  sarna
+0     58  25    1    453  5.2  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               6
+    Statements              38
+    Comments                122
+    Volume (V)              1278
+    Difficulty (D)          15.9
+    Effort to implement (E) 20324
+    Time to implement (T)   19 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   7
+    Maintainability (MI)    145
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   224  1820  
+00800-00FFF     0  2048  
+
+
+
